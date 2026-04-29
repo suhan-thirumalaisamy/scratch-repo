@@ -4,8 +4,8 @@ export const TodoSchema = z.object({
   title: z.string().min(1, 'Title is required').max(255),
   description: z.string().optional(),
   status: z.enum(['PENDING', 'IN_PROGRESS', 'COMPLETED']).default('PENDING'),
-  expectedCompletionTime: z.string().datetime().optional().nullable(),
-  completionTime: z.string().datetime().optional().nullable(),
+  expectedCompletionTime: z.string().optional().nullable(),
+  completionTime: z.string().optional().nullable(),
 });
 
 export type TodoInput = z.infer<typeof TodoSchema>;
